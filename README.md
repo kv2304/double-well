@@ -1,36 +1,40 @@
-# Tunnel splitting in a double-well potential
+# double-well
 
-Finite-difference solver for the time-independent Schrödinger equation in a tunable double well.
-It recovers the decay constant of the wavefunction under the barrier, $\kappa$, from the collapse
-of the tunnel splitting with barrier width, agreeing with the analytical
-$\kappa = \sqrt{2m_e(V_0-E)}/\hbar$ to 0.001 %.
-
-The lowest two states reduce to a two-level Hamiltonian with tunnel coupling $t$ and detuning
-$\varepsilon$, the same model that describes a double-quantum-dot charge qubit.
+Finite-difference Schrödinger solver for a tunable double well. Gets the tunnel splitting $2t$ and decay constant $\kappa$ under the barrier.
 
 <p align="center">
-<img src="figures/avoided_crossing.svg">
+<img src="figures/avoided_crossing.svg" alt="Avoided crossing of the two lowest levels as the wells are tilted">
 </p>
 
-Tilting the wells by $\lambda$ carries the two lowest levels through an avoided crossing of
-minimum gap $2t$. The dashed curves are the two-level fit
-$\Delta E = \sqrt{(d\lambda)^{2}+(2t)^{2}}$; the right panel shows each state changing well.
-
-## Results
-
-| | measured | independent | agreement |
-|---|---|---|---|
-| $\kappa$ (nm⁻¹) | 2.17469 from the slope of $\ln 2t$ against $w$ | 2.17471 from $V_0-E$ | **0.001 %** |
-| $2t$ (eV) | 1.7815e-03 from the two-level fit | 1.7813e-03 read at $\lambda=0$ | 0.01 % |
-| $O(h^2)$ truncation | error ratio 4.0031 on halving $h$ | 4 for a three-point stencil | 0.08 % |
-
-Derivation, further checks and figures: [method.md](method.md).
+Avoided crossing as the wells are tilted by $\lambda$. Dashed: two-level fit (1).
 
 ## Run
 
-```
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python levels.py
 ```
+
+## Accuracy and speed
+
+| | Measured | Expected | Error |
+|---|---|---|---|
+| $\kappa$ (nm⁻¹) | 2.17469, slope of $\ln 2t$ | 2.17471, from (2) | 0.001% |
+| $2t$ (meV) | 1.7815, two-level fit | 1.7813, gap at $\lambda = 0$ | 0.01% |
+| Error ratio on halving $h$ | 4.003 | 4 | 0.08% |
+
+Runs in ~3 s.
+
+## Equations
+
+```math
+\Delta E = \sqrt{(d\lambda)^2 + (2t)^2} \qquad (1)
+```
+
+```math
+2t \propto e^{-\kappa w}, \qquad \kappa = \frac{\sqrt{2m_e(V_0 - E)}}{\hbar} \qquad (2)
+```
+
+$w$ is the barrier width, $V_0$ the well depth, $d$ the fraction of a state inside its own well. Derivation: [method.md](method.md).

@@ -71,8 +71,8 @@ Diagonalise $H$ at each value of $\lambda$ in turn and keep the lowest two state
 new eigenvector to the previous one by the overlap $|\langle \psi^{\text{new}} |
 \psi^{\text{old}} \rangle|$, taking the largest.
 
-Reason for matching: the two levels exchange character across $\lambda = 0$. Labelling by rank
-in energy would swap the states there; labelling by overlap keeps each state's identity.
+Reason for matching: the two levels exchange character across $\lambda = 0$. Labelling by well
+would swap the states there; labelling by overlap keeps each state on its own level.
 
 ## Step 3 — rebuild the tilt grid at each width  (`sweep`)
 
